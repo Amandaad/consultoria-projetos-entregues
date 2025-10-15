@@ -1,0 +1,55 @@
+using System;
+using System.Globalization;
+
+// Classe que representa um Projeto com suas informações
+class Projeto
+{
+    public string Nome { get; set; }
+    public string Consultor { get; set; }
+
+    public int Qualidade { get; set; }
+    public int Prazo { get; set; }
+    public int Satisfacao { get; set; }
+
+    // Método que calcula a média das notas
+    public double CalcularMedia()
+    {
+        return (Qualidade + Prazo + Satisfacao) / 3.0;
+    }
+
+    // Método que imprime as informações no formato solicitado
+    public void ExibirInformacoes()
+    {
+        Console.WriteLine($"Projeto: {Nome}");
+        Console.WriteLine($"Consultor: {Consultor}");
+        Console.WriteLine($"Notas: Qualidade: {Qualidade}, Prazo: {Prazo}, Satisfacao: {Satisfacao}");
+        Console.WriteLine($"Media: {CalcularMedia().ToString("F2", CultureInfo.InvariantCulture)}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        string linhaProjeto = Console.ReadLine();            // Ex: Projeto: Sistema de Gestão
+        string nomeProjeto = linhaProjeto.Substring(9);      // Remove "Projeto: "
+
+        string linhaConsultor = Console.ReadLine();           // Ex: Consultor: Ana Paula
+        string nomeConsultor = linhaConsultor.Substring(11);  // Remove "Consultor: "
+
+        string linhaNotas = Console.ReadLine();               // Ex: Notas: 9, 8, 10
+        string notasApenas = linhaNotas.Substring(7);         // Remove "Notas: "
+        string[] partes = notasApenas.Split(", ");
+
+        Projeto projeto = new Projeto
+        {
+            Nome = nomeProjeto,
+            Consultor = nomeConsultor,
+            Qualidade = int.Parse(partes[0]),
+            Prazo = int.Parse(partes[1]),
+            Satisfacao = int.Parse(partes[2])
+        };
+
+        projeto.ExibirInformacoes();
+    }
+}
